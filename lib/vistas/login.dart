@@ -33,7 +33,7 @@ class _LoginState extends State<Login> {
     final clave = claveController.text.trim();
 
     try {
-      final logueado = await servicioUsuario.login(usuario, clave);
+      final logueado = await servicioUsuario.validar(usuario, clave);
       setState(() => cargando = false);
       if (!mounted) return;
       if (logueado) {
